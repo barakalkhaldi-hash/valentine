@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>💘 One Important Question</title>
+
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#fff7fb;
+    }
+
+    .card{
+      width:min(620px, 92vw);
+      padding:28px;
+      background:#fff;
+      border-radius:18px;
+      box-shadow:0 10px 30px rgba(0,0,0,.12);
+      text-align:center;
+    }
+
+    h1{ margin:0 0 12px; font-size:28px; }
+    p{ margin:0 0 18px; color:#444; font-size:18px; }
+
+    .btns{
+      position:relative;
+      height:160px;
+      margin-top:10px;
+    }
+
+    button{
+      border:0;
+      padding:12px 20px;
+      border-radius:12px;
+      cursor:pointer;
+      font-size:16px;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #yesBtn{
+      background:#ff4d88;
+      color:#fff;
+      position:absolute;
+      left:50%;
+      top:18px;
+      transform:translateX(-50%);
+    }
+
+    #noBtn{
+      background:#e9e9ee;
+      position:absolute;
+      left:50%;
+      top:88px;
+      transform:translateX(-50%);
+      transition:left .18s ease, top .18s ease;
+    }
+
+    img{
+      width:100%;
+      max-width:520px;
+      border-radius:14px;
+      box-shadow:0 8px 20px rgba(0,0,0,.10);
+      margin-top:10px;
+    }
+
+    .hidden{ display:none; }
+    .sig{ margin-top:14px; font-size:14px; color:#666; }
+  </style>
+</head>
+
+<body>
+
+  <!-- PAGE 1 -->
+  <div class="card" id="pageQuestion">
+    <h1>Will you be my Valentine? 💖</h1>
+    <p>Be honest… but choose wisely 😄</p>
+
+    <div class="btns" id="arena">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+
+    <div class="sig">(The “No” button is a little shy)</div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="card hidden" id="pageYes">
+    <h1>YAY! Best decision ever 💘</h1>
+    <p>I love you 😘</p>
+
+    <!-- The Office (US) dancing GIF -->
+    <img
+      src="https://media3.giphy.com/media/l0amJzVHIAfl7jMDos/200.gif"
+      alt="The Office dancing"
+      loading="lazy"
+    />
+
+    <div class="sig">— BK</div>
+  </div>
+
+  <script>
+    const arena = document.getElementById("arena");
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const pageQuestion = document.getElementById("pageQuestion");
+    const pageYes = document.getElementById("pageYes");
+
+    function moveNoButton(){
+      const a = arena.getBoundingClientRect();
+      const b = noBtn.getBoundingClientRect();
+
+      const maxX = a.width - b.width;
+      const maxY = a.height - b.height;
+
+      const x = Math.max(0, Math.random() * maxX);
+      const y = Math.max(0, Math.random() * maxY);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+      noBtn.style.transform = "translateX(0)";
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("mousemove", moveNoButton);
+    noBtn.addEventListener("touchstart", e => {
+      e.preventDefault();
+      moveNoButton();
+    }, { passive:false });
+
+    yesBtn.addEventListener("click", () => {
+      pageQuestion.classList.add("hidden");
+      pageYes.classList.remove("hidden");
+    });
+
+    // make the No button feel alive
+    setTimeout(moveNoButton, 600);
+  </script>
+
+</body>
+</html>
